@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f1">
+<meta name="description" content="Sketch old holes and plan a batch of rectangular badges on a leftover sheet. Compare a regular grid with a mixed layout and take the coordinates to your workbench.">
+<title>Offcut Scout • Badge planner</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="layout.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="bar wrap">
+<div class="brand">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 2H38V14H26V26H14V38H2Z" fill="#03654f"/><path d="M17 29H29V17H38V38H17Z" fill="#e36133"/></svg>
+Offcut Scout</div>
+<nav><button id="guide">How it works</button><a href="brief.pdf" target="_blank" rel="noopener">Business brief <span>↗</span></a></nav>
+</div>
+</header>
+<main class="wrap">
+<div class="heading"><div><h1>Can one offcut make <em id="goal">12 badges?</em></h1><p>Mark the holes in your sheet. Find a layout that works around them.</p></div><button class="plain" id="reset" title="Restore the original board and badge sizes">↻ &nbsp;Load example</button></div>
+<div class="work">
+<aside>
+<h2>Job settings</h2>
+<div class="block">
+<h3>Usable sheet <small>MM</small></h3>
+<div class="pair"><label>Width<input id="W" type="number" min="40" max="480" step="10" required></label><span>×</span><label>Height<input id="H" type="number" min="40" max="320" step="10" required></label></div>
+<p>Measure inside the edge margin. Round down to 10 mm.</p>
+</div>
+<div class="block">
+<h3>Badge <small>MM</small></h3>
+<div class="pair"><label>Width<input id="w" type="number" min="10" max="480" required></label><span>×</span><label>Height<input id="h" type="number" min="10" max="480" required></label></div>
+<div class="pair"><label>Gap (mm)<input id="gap" type="number" min="0" max="30" required></label><span></span><label>Target<input id="target" type="number" min="1" max="999" required></label></div>
+<label class="toggle"><input type="checkbox" id="turn"><span>Allow quarter turns</span></label>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="block tools">
+<h3>Map old holes</h3>
+<p>Drag a rectangle to block it. Start on a stripe to erase. Include clearance around damaged edges.</p>
+<div class="toolbuttons"><button id="undo" title="Undo previous edit" disabled>↶ &nbsp;Undo</button><button id="clear">Clear holes</button></div>
+</div>
+</aside>
+<section class="draft" aria-label="Layout">
+<div class="toolbar">
+<div class="modes" aria-label="Compare layouts">
+<button id="rows" aria-pressed="false">Fixed rows <b id="rc"></b></button>
+<button id="scout" aria-pressed="true">Scout layout <b id="sc"></b></button>
+</div>
+<span class="unit">10 mm grid</span>
+</div>
+<div class="mat">
+<div id="mount"><div id="toprule"></div><div id="siderule"></div><svg id="board" tabindex="0" role="application" aria-label="Mark unavailable sheet cells. Use arrows to move, space to toggle." xmlns="http://www.w3.org/2000/svg"></svg></div>
+</div>
+<div class="legend"><span><i class="used"></i>Badge</span><span><i class="hole"></i>Blocked</span><span><i class="free"></i>Free</span><output id="location" aria-live="off">Origin · top left</output></div>
+<div class="outcome">
+<div class="result" aria-live="polite"><strong id="count"></strong><div><h2 id="answer"></h2><p id="delta"></p></div></div>
+<div class="buttons"><button id="csv" title="Download layout coordinates in millimetres">↓ &nbsp;Export CSV</button><button id="print" aria-label="Print plan">Print</button></div>
+</div>
+</section>
+</div>
+<div class="details">
+<div><span id="method"></span> <button id="more">Method &amp; limits</button></div>
+<span>Planning guide only. Check fit and shop rules before cutting.</span>
+</div>
+<details id="list"><summary>View placement coordinates <small>MM</small></summary>
+<p>Measure from the top left of the usable sheet, rightwards and downwards.</p>
+<table><thead><tr><th>Badge</th><th>X</th><th>Y</th><th>Width</th><th>Height</th><th>Turn</th></tr></thead><tbody></tbody></table></details>
+</main>
+<dialog id="help">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2>At the scrap shelf</h2>
+<ol>
+<li>Measure a rectangular usable area in millimetres. Leave out the edge margin your shop requires. Width accepts 40–480 mm, height 40–320 mm. Round both down to a multiple of ten.</li>
+<li>Enter badge dimensions, a minimum gap <em>between badges</em> and a target count. Switch turns off for directional grain.</li>
+<li>Each square is 10 × 10 mm. Block every square that touches a hole or its required clearance. Drag from a striped cell to erase. With a keyboard, focus the board, use arrows, then Space. Shrinking the board trims marks outside it.</li>
+<li>Compare the two plans. Export X and Y coordinates from the usable area's top left. Print a reference drawing for your club.</li>
+</ol>
+<h3>How the comparison works</h3>
+<p>Fixed rows tries every offset of a regularly spaced grid in each allowed orientation and keeps its highest count. Scout starts with those rows, then tries staggered placements in different orders. On small sheets it also searches combinations within a fixed budget.</p>
+<p>Both methods use the same 10 mm anchor grid. The badges keep their actual sizes. A shortfall means this search found fewer pieces. Try a different usable area or measure the holes again.</p>
+<p>The plan covers rectangular footprints only. Confirm material, tolerances, tool clearance and settings with trained staff. The drawing is for reference and never controls equipment.</p>
+</dialog>
+</body>
+</html>
